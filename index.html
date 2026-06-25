@@ -1,9 +1,436 @@
-<!doctype html>
-<html>
-  <head>
-    <title>MSH | Portfolio</title>
-  </head>
-  <body>
-    <h1> MSH </h1>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pretty Things Gallery</title>
+    
+    <!-- Embedded CSS Styling -->
+    <style>
+        /* Global Reset & Theme Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #faf6f0;
+            --card-bg: #ffffff;
+            --text-main: #4a3e3d;
+            --text-muted: #8c7a78;
+            --accent-pink: #f3d1cb;
+            --accent-gold: #d4af37;
+            --shadow: 0 10px 20px rgba(74, 62, 61, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(140, 122, 120, 0.1);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        /* Hero / Header Section */
+        header {
+            text-align: center;
+            max-width: 800px;
+            margin: 80px auto;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .decorative-line {
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-pink);
+            margin: 0 auto;
+        }
+
+        /* Main Grid Gallery */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto 100px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(243, 209, 203, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(74, 62, 61, 0.1);
+        }
+
+        /* Embedded Dynamic SVG Shapes ("Pretty Things") */
+        .card-image-holder {
+            width: 100%;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Soft pastel theme gradients for cards */
+        .bg-pink  { background: linear-gradient(135deg, #fff5f5, #fbe3e0); }
+        .bg-green { background: linear-gradient(135deg, #f0f7f4, #e2efe9); }
+        .bg-blue  { background: linear-gradient(135deg, #f1f5f9, #e0eafd); }
+
+        .card-image-holder svg {
+            width: 50%;
+            height: 50%;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-image-holder svg {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .card-link:hover {
+            color: var(--text-muted);
+            padding-left: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(140, 122, 120, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            nav { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Aesthetic<span>Space</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Journal</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <header>
+        <p class="card-tag">Curated Collection</p>
+        <h1>A curation of simple, pretty things.</h1>
+        <p>Exploring minimal design elements, soft pastel geometric interactions, and neat compositions layout structures.</p>
+        <div class="decorative-line"></div>
+    </header>
+
+    <!-- Main Grid Content -->
+    <main class="gallery-container">
+
+        <!-- Item 1: Morning Botanicals -->
+        <article class="card">
+            <div class="card-image-holder bg-green">
+                <!-- SVG Plant Leaf -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6b8e79" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 22C2 22 10 18 12 12C14 6 22 2 22 2C2 2 6 10 12 12C18 14 22 22 22 22"/>
+                    <path d="M12 12L19 19"/>
+                    <path d="M12 12L5 5"/>
+                </svg>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Nature</span>
+                <h2 class="card-title">Morning Botanicals</h2>
+                <p class="card-description">Soft sage elements bringing organic harmony and fresh outdoor minimal aesthetics indoors.</p>
+                <a href="#" class="card-link">View Moodboard &rarr;</a>
+            </div>
+        </article>
+
+        <!-- Item 2: Golden Hour -->
+        <article class="card">
+            <div class="card-image-holder bg-pink">
+                <!-- SVG Sparkling Star -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d99b90" stroke-width="1">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Light</span>
+                <h2 class="card-title">Golden Hour</h2>
+                <p class="card-description">Capturing warm, ambient rays filtering through clean frames during late sunset streams.</p>
+                <a href="#" class="card-link">Explore Light &rarr;</a>
+            </div>
+        </article>
+
+        <!-- Item 3: Linear Geometry -->
+        <article class="card">
+            <div class="card-image-holder bg-blue">
+                <!-- SVG Geometric Abstract Circles -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7d93b3" stroke-width="1">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                </svg>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Objects</span>
+                <h2 class="card-title">Linear Geometry</h2>
+                <p class="card-description">Perfect concentric structures paired with cool tone patterns for an organized desktop display.</p>
+                <a href="#" class="card-link">See Details &rarr;</a>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 AestheticSpace. Designed cleanly for modern web layouts.</p>
+    </footer>
+
+</body>
+</html>
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .card-link:hover {
+            color: var(--text-muted);
+            padding-left: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(140, 122, 120, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            nav { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Aesthetic<span>Space</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Journal</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <header>
+        <p class="card-tag">Curated Collection</p>
+        <h1>A curation of simple, pretty things.</h1>
+        <p>Exploring minimal design elements, soft pastel geometric interactions, and neat compositions layout structures.</p>
+        <div class="decorative-line"></div>
+    </header>
+
+    <!-- Main Grid Content -->
+    <main class="gallery-container">
+
+        <!-- Item 1: Morning Botanicals -->
+        <article class="card">
+            <div class="card-image-holder bg-green">
+                <!-- SVG Plant Leaf -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6b8e79" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 22C2 22 10 18 12 12C14 6 22 2 22 2C2 2 6 10 12 12C18 14 22 22 22 22"/>
+                    <path d="M12 12L19 19"/>
+                    <path d="M12 12L5 5"/>
+                </svg>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Nature</span>
+                <h2 class="card-title">Morning Botanicals</h2>
+                <p class="card-description">Soft sage elements bringing organic harmony and fresh outdoor minimal aesthetics indoors.</p>
+                <a href="#" class="card-link">View Moodboard &rarr;</a>
+            </div>
+        </article>
+
+        <!-- Item 2: Golden Hour -->
+        <article class="card">
+            <div class="card-image-holder bg-pink">
+                <!-- SVG Sparkling Star -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d99b90" stroke-width="1">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Light</span>
+                <h2 class="card-title">Golden Hour</h2>
+                <p class="card-description">Capturing warm, ambient rays filtering through clean frames during late sunset streams.</p>
+                <a href="#" class="card-link">Explore Light &rarr;</a>
+            </div>
+        </article>
+
+        <!-- Item 3: Linear Geometry -->
+        <article class="card">
+            <div class="card-image-holder bg-blue">
+                <!-- SVG Geometric Abstract Circles -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7d93b3" stroke-width="1">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                </svg>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Objects</span>
+                <h2 class="card-title">Linear Geometry</h2>
+                <p class="card-description">Perfect concentric structures paired with cool tone patterns for an organized desktop display.</p>
+                <a href="#" class="card-link">See Details &rarr;</a>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 AestheticSpace. Designed cleanly for modern web layouts.</p>
+    </footer>
+
+</body>
 </html>
