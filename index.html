@@ -2770,30 +2770,19 @@
                 }, 1600);
             });
 
-            function downloadResume() {
-                const content =
-                    `MSH · Creative Motion Graphics Designer & Video Editor\n\n` +
-                    `Experience:\n- Motion Graphics & Video Editing (Freelance, 2022–Present)\n- Creative Production & Portfolio Development (Independent, 2020–2022)\n\n` +
-                    `Skills: After Effects, Premiere Pro, Photoshop, Illustrator, InDesign, Audition, Color Grading, Branding, Motion Design\n\n` +
-                    `Education: Bachelor of Computer Science, Technical Institute, NY (Honors)\n\n` +
-                    `Contact: nobye@thankyou.com | 0 (000) 000-0000\n`;
-                const blob = new Blob([content], { type: 'application/pdf' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'MSH CV.pdf';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            }
-
-            if (heroResumeBtn) {
-                heroResumeBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    downloadResume();
-                });
-            }
+            // ============================================================
+            // CV Download functionality (applied from your screenshot)
+            // ============================================================
+            document.getElementById('heroResumeBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                // Create a temporary link element
+                const link = document.createElement('a');
+                link.href = 'Assets/cv.pdf';      // Path to your CV file
+                link.download = 'MSH CV.pdf';      // Desired filename
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
 
             function setupCopy(element, feedbackElement) {
                 if (!element) return;
