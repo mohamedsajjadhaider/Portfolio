@@ -27,12 +27,13 @@
     <meta property="og:description" content="Premium motion graphics, video editing, and brand design portfolio." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mohamedsajjadhaider.netlify.app/" />
-    <meta property="og:image" content="Assets/PPF.png" />
+    <meta property="og:image" content="https://mohamedsajjadhaider.netlify.app/Assets/PPF.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MSH · Portfolio" />
     <meta name="twitter:description" content="Premium motion graphics, video editing, and brand design portfolio." />
+    <meta name="twitter:image" content="https://mohamedsajjadhaider.netlify.app/Assets/PPF.png" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -143,6 +144,10 @@
         a {
             color: inherit;
             text-decoration: none;
+        }
+
+        section[id] {
+            scroll-margin-top: calc(var(--nav-height) + 8px);
         }
 
         /* ============================================
@@ -1936,7 +1941,7 @@
     <!-- HEADER -->
     <header id="site-header" role="banner" aria-label="Main navigation">
         <div class="header-inner">
-            <a href="/" class="logo" onclick="window.location.reload(); return false;" aria-label="MSH home">
+            <a href="#hero" class="logo" id="logoHome" aria-label="MSH home">
                 <img src="Assets/Logo.png" alt="MSH Logo" />
                 <span>MSH</span>
             </a>
@@ -1993,7 +1998,7 @@
                         <a href="#contact" class="btn-secondary-clean">
                             <span>Let's Talk</span>
                         </a>
-                        <a href="#" id="heroResumeBtn" class="btn-secondary-clean" style="padding: 14px 22px;">
+                        <a href="javascript:void(0)" id="heroResumeBtn" class="btn-secondary-clean" style="padding: 14px 22px;" role="button">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="7 10 12 15 17 10"/>
@@ -2302,15 +2307,15 @@
         </section>
 
         <!-- PROJECT MODAL -->
-        <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
             <div class="modal-content">
                 <button class="modal-close" id="modalClose" aria-label="Close project details">✕</button>
                 <h3 id="modal-title" class="modal-title">Project Title</h3>
                 <div class="modal-sub">Tools</div>
                 <div class="modal-body">
                     <p>Overview description.</p>
-                    <div class="modal-tech"></div>
                 </div>
+                <div class="modal-tech"></div>
                 <div class="modal-actions">
                     <a href="#" class="btn-live" target="_blank" rel="noopener">Live Demo →</a>
                     <a href="#" class="btn-github" target="_blank" rel="noopener">GitHub Repo</a>
@@ -2453,8 +2458,7 @@
     </div>
 
     <!-- BOOTSTRAP JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer>
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 
     <script>
         (function() {
@@ -2511,6 +2515,8 @@
                 { x: W * 0.1, y: H * 0.9, vx: 0.5, vy: -0.3, r: 280, color: 'rgba(108, 92, 231, 0.15)' },
             ];
 
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
             function drawCanvas() {
                 ctx.clearRect(0, 0, W, H);
                 ctx.filter = 'blur(120px)';
@@ -2529,9 +2535,13 @@
                     ctx.fill();
                 });
                 ctx.filter = 'none';
-                requestAnimationFrame(drawCanvas);
+                if (!prefersReducedMotion.matches) {
+                    requestAnimationFrame(drawCanvas);
+                }
             }
-            drawCanvas();
+            if (!prefersReducedMotion.matches) {
+                drawCanvas();
+            }
             // --- END LIVE MOTION BACKGROUND ---
 
             window.addEventListener('load', function() {
@@ -2629,18 +2639,33 @@
             }, { passive: true });
             handleScroll();
 
+            function updateBodyScrollLock() {
+                const locked = mobileNav.classList.contains('open') || modal.classList.contains('open');
+                document.body.style.overflow = locked ? 'hidden' : '';
+            }
+
             function toggleMobileNav(open) {
                 const isOpen = open !== undefined ? open : !mobileNav.classList.contains('open');
                 mobileNav.classList.toggle('open', isOpen);
                 navOverlay.classList.toggle('open', isOpen);
                 hamburger.classList.toggle('active', isOpen);
                 hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                document.body.style.overflow = isOpen ? 'hidden' : '';
+                updateBodyScrollLock();
             }
             hamburger.addEventListener('click', () => toggleMobileNav());
             navOverlay.addEventListener('click', () => toggleMobileNav(false));
             mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMobileNav(false)));
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMobileNav(false); });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key !== 'Escape') return;
+                if (modal.classList.contains('open')) {
+                    closeModal();
+                    return;
+                }
+                if (mobileNav.classList.contains('open')) {
+                    toggleMobileNav(false);
+                }
+            });
 
             function updateActiveNav() {
                 const sections = ['hero', 'about', 'services', 'skills', 'experience', 'projects', 'testimonials', 'contact'];
@@ -2722,13 +2747,13 @@
                 document.querySelector('.modal-actions .btn-live').href = data.live;
                 document.querySelector('.modal-actions .btn-github').href = data.github;
                 modal.classList.add('open');
-                document.body.style.overflow = 'hidden';
+                updateBodyScrollLock();
                 modal.focus();
             }
 
             function closeModal() {
                 modal.classList.remove('open');
-                document.body.style.overflow = '';
+                updateBodyScrollLock();
             }
 
             projectCards.forEach(card => {
@@ -2738,8 +2763,6 @@
             });
             modalClose.addEventListener('click', closeModal);
             modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open'))
-                    closeModal(); });
 
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
@@ -2771,50 +2794,207 @@
             });
 
             // ============================================================
-            // CV Download functionality (applied from your screenshot)
+            // CV Download – blob save as MSH_CV.pdf (works on file:// and http)
             // ============================================================
-            document.getElementById('heroResumeBtn').addEventListener('click', function(e) {
-                e.preventDefault();
-                // Create a temporary link element
-                const link = document.createElement('a');
-                link.href = 'Assets/cv.pdf';      // Path to your CV file
-                link.download = 'MSH CV.pdf';      // Desired filename
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-            });
+            // #region agent log
+            function cvAgentLog(location, message, data, hypothesisId) {
+                var entry = { sessionId: '7def49', runId: 'post-fix', location: location, message: message, data: data, hypothesisId: hypothesisId, timestamp: Date.now() };
+                try {
+                    var logs = JSON.parse(localStorage.getItem('debug-7def49') || '[]');
+                    logs.push(entry);
+                    localStorage.setItem('debug-7def49', JSON.stringify(logs));
+                } catch (_) {}
+                fetch('http://127.0.0.1:7880/ingest/1ad9fe90-809b-4e2b-8aa2-997d8bd8d5d3', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '7def49' }, body: JSON.stringify(entry) }).catch(function() {});
+            }
+            cvAgentLog('Index.html:cv-init', 'CV button init', { heroResumeBtnFound: !!heroResumeBtn, protocol: window.location.protocol, href: window.location.href }, 'H3');
+            // #endregion
+
+            function loadCvBase64() {
+                if (window.MSH_CV_BASE64) return Promise.resolve(window.MSH_CV_BASE64);
+                return new Promise(function(resolve, reject) {
+                    var script = document.createElement('script');
+                    script.src = 'Assets/cv-base64.js';
+                    script.onload = function() {
+                        if (window.MSH_CV_BASE64) resolve(window.MSH_CV_BASE64);
+                        else reject(new Error('CV base64 missing'));
+                    };
+                    script.onerror = function() { reject(new Error('Failed to load CV data')); };
+                    document.head.appendChild(script);
+                });
+            }
+
+            function base64ToBlob(base64) {
+                var binary = atob(base64);
+                var bytes = new Uint8Array(binary.length);
+                for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                return new Blob([bytes], { type: 'application/octet-stream' });
+            }
+
+            if (heroResumeBtn) {
+                heroResumeBtn.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    var filename = 'MSH_CV.pdf';
+                    var cvPath = 'Assets/cv.pdf';
+                    var isFileProtocol = window.location.protocol === 'file:';
+
+                    // #region agent log
+                    cvAgentLog('Index.html:cv-click', 'CV button clicked', { protocol: window.location.protocol, pageHref: window.location.href, cvPath: cvPath, filename: filename, isFileProtocol: isFileProtocol }, 'H5');
+                    // #endregion
+
+                    function triggerDownload(blobUrl, branch) {
+                        // #region agent log
+                        cvAgentLog('Index.html:cv-trigger', 'triggerDownload called', { branch: branch, isBlobUrl: blobUrl.indexOf('blob:') === 0, downloadAttr: filename }, 'H4');
+                        // #endregion
+                        var link = document.createElement('a');
+                        link.href = blobUrl;
+                        link.download = filename;
+                        link.style.display = 'none';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    }
+
+                    try {
+                        var blob;
+                        if (isFileProtocol) {
+                            // #region agent log
+                            cvAgentLog('Index.html:cv-file-protocol', 'using base64 path for file://', { protocol: window.location.protocol }, 'H1');
+                            // #endregion
+                            var b64 = await loadCvBase64();
+                            blob = base64ToBlob(b64);
+                            // #region agent log
+                            cvAgentLog('Index.html:cv-blob', 'blob created from base64', { blobSize: blob.size, source: 'base64-file' }, 'H1');
+                            // #endregion
+                            var blobUrl = URL.createObjectURL(blob);
+                            triggerDownload(blobUrl, 'base64-file');
+                            URL.revokeObjectURL(blobUrl);
+                        } else {
+                            try {
+                                var response = await fetch(cvPath);
+                                // #region agent log
+                                cvAgentLog('Index.html:cv-fetch', 'fetch response', { ok: response.ok, status: response.status, statusText: response.statusText, contentType: response.headers.get('content-type') }, 'H2');
+                                // #endregion
+                                if (!response.ok) throw new Error('CV not found');
+                                var buffer = await response.arrayBuffer();
+                                blob = new Blob([buffer], { type: 'application/octet-stream' });
+                                // #region agent log
+                                cvAgentLog('Index.html:cv-blob', 'blob created from fetch', { bufferSize: buffer.byteLength, blobSize: blob.size, source: 'fetch' }, 'H4');
+                                // #endregion
+                                var blobUrlHttp = URL.createObjectURL(blob);
+                                triggerDownload(blobUrlHttp, 'fetch-blob');
+                                URL.revokeObjectURL(blobUrlHttp);
+                            } catch (fetchErr) {
+                                // #region agent log
+                                cvAgentLog('Index.html:cv-catch', 'fetch failed, using base64 fallback', { errorName: fetchErr && fetchErr.name, errorMessage: fetchErr && fetchErr.message, protocol: window.location.protocol }, 'H2');
+                                // #endregion
+                                var b64Fallback = await loadCvBase64();
+                                blob = base64ToBlob(b64Fallback);
+                                var blobUrlFallback = URL.createObjectURL(blob);
+                                triggerDownload(blobUrlFallback, 'base64-fallback');
+                                URL.revokeObjectURL(blobUrlFallback);
+                            }
+                        }
+                    } catch (err) {
+                        // #region agent log
+                        cvAgentLog('Index.html:cv-error', 'CV download failed', { errorName: err && err.name, errorMessage: err && err.message }, 'H1');
+                        // #endregion
+                    }
+                });
+            }
+
+            function showCopyFeedback(feedbackElement) {
+                feedbackElement.classList.add('show');
+                setTimeout(function() { feedbackElement.classList.remove('show'); }, 2500);
+            }
+
+            function copyTextFallback(text, feedbackElement) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                var ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                document.body.removeChild(ta);
+                if (ok) showCopyFeedback(feedbackElement);
+            }
+
+            function copyText(text, feedbackElement) {
+                function onSuccess() {
+                    showCopyFeedback(feedbackElement);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(onSuccess).catch(function() {
+                        copyTextFallback(text, feedbackElement);
+                    });
+                } else {
+                    copyTextFallback(text, feedbackElement);
+                }
+            }
 
             function setupCopy(element, feedbackElement) {
                 if (!element) return;
                 element.addEventListener('click', function(e) {
                     e.preventDefault();
-                    const text = this.textContent.trim();
-                    if (navigator.clipboard) {
-                        navigator.clipboard.writeText(text).then(() => {
-                            feedbackElement.classList.add('show');
-                            setTimeout(() => {
-                                feedbackElement.classList.remove('show');
-                            }, 2500);
-                        });
-                    }
+                    copyText(this.textContent.trim(), feedbackElement);
                 });
             }
             setupCopy(emailLink, emailFeedback);
             setupCopy(phoneLink, phoneFeedback);
+
+            function scrollToSection(targetId) {
+                if (!targetId || !targetId.startsWith('#')) return;
+                const target = document.querySelector(targetId);
+                if (!target) return;
+                const offset = header.offsetHeight + 8;
+                const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
 
             navLinks.forEach(link => {
                 link.addEventListener('click', function(e) {
                     const targetId = this.getAttribute('href');
                     if (targetId && targetId.startsWith('#')) {
                         e.preventDefault();
-                        const target = document.querySelector(targetId);
-                        if (target) {
-                            const offset = header.offsetHeight + 8;
-                            const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                            window.scrollTo({ top, behavior: 'smooth' });
-                        }
+                        scrollToSection(targetId);
                     }
                 });
+            });
+
+            document.querySelectorAll('.hero-actions a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId !== '#') {
+                        e.preventDefault();
+                        scrollToSection(targetId);
+                    }
+                });
+            });
+
+            const logoHome = document.getElementById('logoHome');
+            if (logoHome) {
+                logoHome.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (window.scrollY <= CONFIG.stickyThreshold) {
+                        window.location.reload();
+                    } else {
+                        scrollToSection('#hero');
+                    }
+                });
+            }
+
+            const skipLink = document.querySelector('.skip-link');
+            if (skipLink) {
+                skipLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    scrollToSection('#hero');
+                });
+            }
+
+            document.querySelectorAll('.footer-socials a[href="#"]').forEach(function(a) {
+                a.addEventListener('click', function(e) { e.preventDefault(); });
             });
 
             // ─── RADIAL GAUGE ANIMATION ────
