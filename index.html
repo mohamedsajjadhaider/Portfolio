@@ -1931,6 +1931,237 @@
         .reveal-delay-4 {
             transition-delay: 0.4s;
         }
+
+        /* ============================================
+               AI CHAT WIDGET
+               ============================================ */
+        #chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            font-family: var(--font);
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.4);
+            transition: transform var(--transition-default), box-shadow var(--transition-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .chat-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(108, 92, 231, 0.5);
+        }
+        .chat-toggle .badge-dot {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 14px;
+            height: 14px;
+            background: #2ecc71;
+            border-radius: 50%;
+            border: 2px solid var(--bg-deep);
+            animation: pulseDot 2.4s ease-in-out infinite;
+        }
+
+        .chat-panel {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            max-width: 90vw;
+            max-height: 520px;
+            display: none;
+            flex-direction: column;
+            background: rgba(10, 10, 15, 0.92);
+            backdrop-filter: blur(32px) saturate(1.8);
+            -webkit-backdrop-filter: blur(32px) saturate(1.8);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-glass);
+            box-shadow: 0 24px 96px rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            transition: opacity 0.3s var(--ease-sine), transform 0.3s var(--ease-sine);
+            transform-origin: bottom right;
+            transform: scale(0.9);
+            opacity: 0;
+        }
+        .chat-panel.open {
+            display: flex;
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .chat-header h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-primary);
+        }
+        .chat-header .close-chat {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 4px;
+            transition: color var(--transition-default);
+        }
+        .chat-header .close-chat:hover {
+            color: var(--text-primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 12px;
+            max-height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--accent-1);
+            border-radius: 10px;
+        }
+
+        .chat-msg {
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            max-width: 85%;
+            word-wrap: break-word;
+            animation: fadeInMsg 0.3s ease;
+        }
+        @keyframes fadeInMsg {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: var(--gradient-main);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-msg.bot .typing-indicator {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .chat-msg.bot .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typingBounce 1.2s infinite;
+        }
+        .chat-msg.bot .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .chat-msg.bot .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        .chat-input-wrap {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 100px;
+            padding: 4px 4px 4px 16px;
+            align-items: center;
+        }
+        .chat-input-wrap input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 0.9rem;
+            outline: none;
+            padding: 8px 0;
+        }
+        .chat-input-wrap input::placeholder {
+            color: var(--text-muted);
+        }
+        .chat-input-wrap button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition-default), box-shadow var(--transition-default);
+            box-shadow: 0 2px 12px rgba(108, 92, 231, 0.3);
+        }
+        .chat-input-wrap button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+        }
+        .chat-input-wrap button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .chat-input-wrap button svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .chat-footer {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .chat-panel {
+                width: 100vw;
+                max-width: 100vw;
+                right: -24px;
+                bottom: 76px;
+                border-radius: var(--radius-glass) var(--radius-glass) 0 0;
+                max-height: 80vh;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2457,8 +2688,42 @@
         </footer>
     </div>
 
+    <!-- ========== AI CHAT WIDGET (MOVED OUTSIDE #app) ========== -->
+    <div id="chat-widget">
+        <button class="chat-toggle" id="chatToggle" aria-label="Open AI Chat Assistant">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
+                <path d="M19 5L21 7L19 9L17 7L19 5Z" />
+                <path d="M5 19L7 21L5 23L3 21L5 19Z" />
+            </svg>
+            <span class="badge-dot" aria-hidden="true"></span>
+        </button>
+    
+        <div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI Chat Assistant">
+            <div class="chat-header">
+                <h4>✨ AI Assistant</h4>
+                <button class="close-chat" id="chatClose" aria-label="Close chat">✕</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg bot">
+                    Hi there! 👋 I'm your AI assistant. Ask me about Sajjad's work, skills, or how to connect!
+                </div>
+            </div>
+    
+            <form class="chat-input-wrap" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off" required>
+                <button type="submit" id="chatSendBtn" aria-label="Send message">
+                    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </form>
+            <div class="chat-footer">Powered by OpenAI · GPT-3.5</div>
+        </div>
+    </div>
+
     <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="Assets/cv-base64.js"></script>
 
     <script>
         (function() {
@@ -2798,15 +3063,10 @@
             // ============================================================
             // #region agent log
             function cvAgentLog(location, message, data, hypothesisId) {
-                var entry = { sessionId: '7def49', runId: 'post-fix', location: location, message: message, data: data, hypothesisId: hypothesisId, timestamp: Date.now() };
-                try {
-                    var logs = JSON.parse(localStorage.getItem('debug-7def49') || '[]');
-                    logs.push(entry);
-                    localStorage.setItem('debug-7def49', JSON.stringify(logs));
-                } catch (_) {}
-                fetch('http://127.0.0.1:7880/ingest/1ad9fe90-809b-4e2b-8aa2-997d8bd8d5d3', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '7def49' }, body: JSON.stringify(entry) }).catch(function() {});
+                var entry = { sessionId: '725c2c', runId: 'post-fix', location: location, message: message, data: data || {}, hypothesisId: hypothesisId, timestamp: Date.now() };
+                fetch('http://127.0.0.1:7591/ingest/4d78e9bb-9d8f-41d4-8495-e05287cea082', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '725c2c' }, body: JSON.stringify(entry) }).catch(function() {});
             }
-            cvAgentLog('Index.html:cv-init', 'CV button init', { heroResumeBtnFound: !!heroResumeBtn, protocol: window.location.protocol, href: window.location.href }, 'H3');
+            cvAgentLog('Index.html:cv-init', 'CV button init', { heroResumeBtnFound: !!heroResumeBtn, base64Preloaded: !!window.MSH_CV_BASE64, protocol: window.location.protocol, href: window.location.href }, 'H3');
             // #endregion
 
             function loadCvBase64() {
@@ -2827,7 +3087,51 @@
                 var binary = atob(base64);
                 var bytes = new Uint8Array(binary.length);
                 for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-                return new Blob([bytes], { type: 'application/octet-stream' });
+                return new Blob([bytes], { type: 'application/pdf' });
+            }
+
+            function isPdfBuffer(buffer) {
+                if (!buffer || buffer.byteLength < 5) return false;
+                var header = String.fromCharCode.apply(null, new Uint8Array(buffer.slice(0, 5)));
+                return header === '%PDF-';
+            }
+
+            function triggerCvDownload(blob, branch) {
+                var blobUrl = URL.createObjectURL(blob);
+                // #region agent log
+                cvAgentLog('Index.html:cv-trigger', 'triggerDownload called', { branch: branch, blobSize: blob.size, blobType: blob.type, downloadAttr: 'MSH_CV.pdf' }, 'H4');
+                // #endregion
+                var link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = 'MSH_CV.pdf';
+                link.rel = 'noopener';
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                setTimeout(function() {
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(blobUrl);
+                    // #region agent log
+                    cvAgentLog('Index.html:cv-revoke', 'blob URL revoked after delay', { branch: branch }, 'H1');
+                    // #endregion
+                }, 1500);
+            }
+
+            function showCvFeedback(message, isError) {
+                var feedback = document.getElementById('cvDownloadFeedback');
+                if (!feedback) {
+                    feedback = document.createElement('span');
+                    feedback.id = 'cvDownloadFeedback';
+                    feedback.setAttribute('aria-live', 'polite');
+                    feedback.style.cssText = 'display:block;margin-top:10px;font-size:0.85rem;transition:opacity 0.3s;';
+                    if (heroResumeBtn && heroResumeBtn.parentElement) {
+                        heroResumeBtn.parentElement.appendChild(feedback);
+                    }
+                }
+                feedback.textContent = message;
+                feedback.style.color = isError ? '#fd79a8' : '#a29bfe';
+                feedback.style.opacity = '1';
+                setTimeout(function() { feedback.style.opacity = '0'; }, 3500);
             }
 
             if (heroResumeBtn) {
@@ -2835,69 +3139,54 @@
                     e.preventDefault();
                     var filename = 'MSH_CV.pdf';
                     var cvPath = 'Assets/cv.pdf';
-                    var isFileProtocol = window.location.protocol === 'file:';
 
                     // #region agent log
-                    cvAgentLog('Index.html:cv-click', 'CV button clicked', { protocol: window.location.protocol, pageHref: window.location.href, cvPath: cvPath, filename: filename, isFileProtocol: isFileProtocol }, 'H5');
+                    cvAgentLog('Index.html:cv-click', 'CV button clicked', { protocol: window.location.protocol, pageHref: window.location.href, cvPath: cvPath, filename: filename, base64Ready: !!window.MSH_CV_BASE64 }, 'H5');
                     // #endregion
 
-                    function triggerDownload(blobUrl, branch) {
-                        // #region agent log
-                        cvAgentLog('Index.html:cv-trigger', 'triggerDownload called', { branch: branch, isBlobUrl: blobUrl.indexOf('blob:') === 0, downloadAttr: filename }, 'H4');
-                        // #endregion
-                        var link = document.createElement('a');
-                        link.href = blobUrl;
-                        link.download = filename;
-                        link.style.display = 'none';
-                        document.body.appendChild(link);
-                        link.click();
-                        document.body.removeChild(link);
-                    }
-
                     try {
-                        var blob;
-                        if (isFileProtocol) {
-                            // #region agent log
-                            cvAgentLog('Index.html:cv-file-protocol', 'using base64 path for file://', { protocol: window.location.protocol }, 'H1');
-                            // #endregion
-                            var b64 = await loadCvBase64();
-                            blob = base64ToBlob(b64);
-                            // #region agent log
-                            cvAgentLog('Index.html:cv-blob', 'blob created from base64', { blobSize: blob.size, source: 'base64-file' }, 'H1');
-                            // #endregion
-                            var blobUrl = URL.createObjectURL(blob);
-                            triggerDownload(blobUrl, 'base64-file');
-                            URL.revokeObjectURL(blobUrl);
-                        } else {
+                        var blob = null;
+                        var branch = '';
+
+                        if (window.location.protocol !== 'file:') {
                             try {
                                 var response = await fetch(cvPath);
                                 // #region agent log
                                 cvAgentLog('Index.html:cv-fetch', 'fetch response', { ok: response.ok, status: response.status, statusText: response.statusText, contentType: response.headers.get('content-type') }, 'H2');
                                 // #endregion
-                                if (!response.ok) throw new Error('CV not found');
-                                var buffer = await response.arrayBuffer();
-                                blob = new Blob([buffer], { type: 'application/octet-stream' });
-                                // #region agent log
-                                cvAgentLog('Index.html:cv-blob', 'blob created from fetch', { bufferSize: buffer.byteLength, blobSize: blob.size, source: 'fetch' }, 'H4');
-                                // #endregion
-                                var blobUrlHttp = URL.createObjectURL(blob);
-                                triggerDownload(blobUrlHttp, 'fetch-blob');
-                                URL.revokeObjectURL(blobUrlHttp);
+                                if (response.ok) {
+                                    var buffer = await response.arrayBuffer();
+                                    if (isPdfBuffer(buffer)) {
+                                        blob = new Blob([buffer], { type: 'application/pdf' });
+                                        branch = 'fetch-pdf';
+                                        // #region agent log
+                                        cvAgentLog('Index.html:cv-blob', 'blob created from fetch', { bufferSize: buffer.byteLength, blobSize: blob.size, source: 'fetch' }, 'H2');
+                                        // #endregion
+                                    }
+                                }
                             } catch (fetchErr) {
                                 // #region agent log
-                                cvAgentLog('Index.html:cv-catch', 'fetch failed, using base64 fallback', { errorName: fetchErr && fetchErr.name, errorMessage: fetchErr && fetchErr.message, protocol: window.location.protocol }, 'H2');
+                                cvAgentLog('Index.html:cv-catch', 'fetch failed, will use base64 fallback', { errorName: fetchErr && fetchErr.name, errorMessage: fetchErr && fetchErr.message }, 'H2');
                                 // #endregion
-                                var b64Fallback = await loadCvBase64();
-                                blob = base64ToBlob(b64Fallback);
-                                var blobUrlFallback = URL.createObjectURL(blob);
-                                triggerDownload(blobUrlFallback, 'base64-fallback');
-                                URL.revokeObjectURL(blobUrlFallback);
                             }
                         }
+
+                        if (!blob) {
+                            var b64 = await loadCvBase64();
+                            blob = base64ToBlob(b64);
+                            branch = window.location.protocol === 'file:' ? 'base64-file' : 'base64-fallback';
+                            // #region agent log
+                            cvAgentLog('Index.html:cv-blob', 'blob created from base64', { blobSize: blob.size, source: branch, base64Length: b64.length }, 'H1');
+                            // #endregion
+                        }
+
+                        triggerCvDownload(blob, branch);
+                        showCvFeedback('Downloading MSH_CV.pdf…', false);
                     } catch (err) {
                         // #region agent log
                         cvAgentLog('Index.html:cv-error', 'CV download failed', { errorName: err && err.name, errorMessage: err && err.message }, 'H1');
                         // #endregion
+                        showCvFeedback('Could not download CV. Ensure Assets/cv-base64.js is deployed with the site.', true);
                     }
                 });
             }
@@ -3024,6 +3313,115 @@
 
             console.log('✦ MSH · Premium Liquid Glass PWA');
             console.log('✦ Crafted with precision, passion, and motion.');
+
+            // ============================================
+            // AI CHATBOT LOGIC (Updated with direct OpenAI API)
+            // ============================================
+            const chatToggle = document.getElementById('chatToggle');
+            const chatPanel = document.getElementById('chatPanel');
+            const chatClose = document.getElementById('chatClose');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatForm = document.getElementById('chatForm');
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+
+            let isChatOpen = false;
+
+            function toggleChat(open) {
+                isChatOpen = open !== undefined ? open : !isChatOpen;
+                chatPanel.classList.toggle('open', isChatOpen);
+                if (isChatOpen) chatInput.focus();
+            }
+
+            chatToggle.addEventListener('click', () => toggleChat());
+            chatClose.addEventListener('click', () => toggleChat(false));
+
+            function addMessage(text, sender) {
+                const div = document.createElement('div');
+                div.className = `chat-msg ${sender}`;
+                div.textContent = text;
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function showTyping() {
+                const div = document.createElement('div');
+                div.className = 'chat-msg bot';
+                div.id = 'typingIndicator';
+                div.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function removeTyping() {
+                const el = document.getElementById('typingIndicator');
+                if (el) el.remove();
+            }
+
+            // ─── AI RESPONSE (Direct OpenAI API call) ───
+            async function getAIResponse(userMessage) {
+                // ⚠️ YOUR API KEY IS EMBEDDED HERE – RESTRICT USAGE ON OPENAI DASHBOARD
+                const API_KEY = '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';
+                const API_URL = 'https://api.openai.com/v1/chat/completions';
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${API_KEY}`
+                        },
+                        body: JSON.stringify({
+                            model: 'gpt-3.5-turbo',
+                            messages: [
+                                {
+                                    role: 'system',
+                                    content: 'You are a helpful assistant for Sajjad\'s portfolio website. Answer questions about his work, skills, and how to contact him. Keep answers concise and friendly.'
+                                },
+                                { role: 'user', content: userMessage }
+                            ],
+                            temperature: 0.7,
+                            max_tokens: 150
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (data.choices && data.choices.length > 0) {
+                        return data.choices[0].message.content;
+                    } else {
+                        throw new Error('No response from OpenAI');
+                    }
+                } catch (error) {
+                    console.error('OpenAI error:', error);
+                    // Fallback to mock if API call fails
+                    return new Promise((resolve) => {
+                        setTimeout(() => {
+                            const fallbacks = [
+                                "I'm having trouble connecting to my brain right now. Please try again.",
+                                "Sorry, I'm offline. You can check Sajjad's projects section instead!"
+                            ];
+                            resolve(fallbacks[Math.floor(Math.random() * fallbacks.length)]);
+                        }, 1000);
+                    });
+                }
+            }
+
+            chatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const msg = chatInput.value.trim();
+                if (!msg) return;
+
+                addMessage(msg, 'user');
+                chatInput.value = '';
+                chatSendBtn.disabled = true;
+
+                showTyping();
+                const reply = await getAIResponse(msg);
+                removeTyping();
+                addMessage(reply, 'bot');
+                chatSendBtn.disabled = false;
+            });
+
         })();
     </script>
 </body>
